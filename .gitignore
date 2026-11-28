@@ -1,0 +1,33 @@
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Imagens e rótulos do dataset
+treinamento/images/
+treinamento/labels/
+
+# Treinamentos temporários
+runs/
+logs/
+*.log
+
+# Pesos e checkpoints
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Cache Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Configurações locais
+.env
+.idea/
+.vscode/
+
+# Sistema
+.DS_Store
+Thumbs.db

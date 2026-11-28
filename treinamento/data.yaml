@@ -1,0 +1,23 @@
+path: /home/mathz/Documentos/codes/Python/YOLO/yolo11-video/treinamento
+
+train: images/train
+val: images/val
+
+# Quantidade de classes
+nc: 13
+
+# Nomes das classes
+names:
+  0: "rampa_acesso"
+  1: "corrimao"
+  2: "vaga_acessivel"
+  3: "elevador"
+  4: "porta_automatica"
+  5: "rebaixamento_calcada"
+  6: "escada"
+  7: "banheiro_acessivel"
+  8: "piso_tatil"
+  9: "sinalizacao_braille"
+  10: "sinalizacao_sonora"
+  11: "simbolo_acessibilidade"
+  12: "pictograma_orientacao"
