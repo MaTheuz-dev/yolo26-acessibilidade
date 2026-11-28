@@ -1,32 +1,41 @@
-# Accessibility Object Detection Dataset
+# Dataset de Detecção de Elementos de Acessibilidade
 
-## 1. Overview
+## 1. Visão Geral
 
-This dataset was developed to support research on computer vision and the detection of accessibility-related features in public and urban environments.
+Este conjunto de dados foi desenvolvido para apoiar pesquisas em visão computacional e detecção de elementos relacionados à acessibilidade em ambientes públicos e urbanos. O dataset contém imagens que representam diferentes elementos de acessibilidade, anotadas manualmente com bounding boxes para tarefas de detecção de objetos. Sua composição foi realizada a partir de imagens selecionadas de datasets e repositórios de dados publicamente disponíveis. As anotações originais das fontes consultadas não foram reutilizadas. Todas as anotações presentes neste projeto foram criadas de forma independente, utilizando a ferramenta de anotação MakeSense.
 
-It contains images representing different accessibility elements, manually annotated with bounding boxes for object detection tasks.
+## 2. Classes de Objetos
 
-The dataset was assembled from selected images obtained from publicly available datasets and data repositories. The original annotations from the source datasets were not reused. All annotations included in this project were independently created using the MakeSense annotation tool.
+O projeto define 13 classes de objetos relacionadas à acessibilidade em ambientes públicos e urbanos. Cada classe possui um identificador numérico (*ID*), utilizado pelo formato de anotação YOLO.
 
-## 2. Object Classes
+A tabela abaixo apresenta todas as classes, preservando a identificação e a ordem estabelecidas no arquivo `data.yaml`.
 
-The dataset contains the following nine object classes:
+| ID | Nome da classe |
+|---:|---|
+| 0 | `rampa_acesso` |
+| 1 | `corrimao` |
+| 2 | `vaga_acessivel` |
+| 3 | `elevador` |
+| 4 | `porta_automatica` |
+| 5 | `rebaixamento_calcada` |
+| 6 | `escada` |
+| 7 | `banheiro_acessivel` |
+| 8 | `piso_tatil` |
+| 9 | `sinalizacao_braille` |
+| 10 | `sinalizacao_sonora` |
+| 11 | `simbolo_acessibilidade` |
+| 12 | `pictograma_orientacao` |
 
-| ID | Class |
-|---|---|
-| 0 | rampa_acesso |
-| 1 | corrimao |
-| 2 | vaga_acessivel |
-| 3 | rebaixamento_calcada |
-| 4 | escada |
-| 5 | banheiro_acessivel |
-| 6 | piso_tatil |
-| 7 | simbolo_acessibilidade |
-| 8 | pictograma_orientacao |
 
-## 3. Dataset Structure
+Observação: a definição de uma classe no arquivo de configuração não implica necessariamente a existência de imagens ou anotações correspondentes a ela no conjunto de dados. Algumas classes estão previstas na estrutura do projeto, mas ainda possuem representação limitada nesta versão do dataset.
+Em versões futuras, pretende-se ampliar a coleta e a seleção de imagens, e aprimorar os processos de anotação para aumentar a representatividade dessas classes. Entre classes com excassez ou nenhuma presença estão: elevador, porta_automatica, sinalizacao_braille, sinalizacao_sonora.
 
-The dataset is organized into training and validation subsets.
+
+Os identificadores numéricos devem ser preservados durante a anotação, exportação, treinamento e utilização do modelo, pois representam a correspondência entre os rótulos e os nomes das classes.
+
+## 3. Estrutura do Dataset
+
+O conjunto de dados está organizado em dois subconjuntos: treinamento e validação.
 
 ```text
 Accessibility-Dataset/
@@ -37,41 +46,38 @@ Accessibility-Dataset/
 └── SOURCES_AND_LICENSES.md
 ```
 
-- `images.zip`: Image files organized into training and validation subsets.
-- `labels.zip`: YOLO-format bounding-box annotations.
-- `data.yaml`: Dataset configuration, including class names and paths.
-- `SOURCES_AND_LICENSES.md`: Original sources, attribution information, and licensing details.
+- `images.zip`: arquivos de imagem organizados em subconjuntos de treinamento e validação.
+- `labels.zip`: anotações de caixas delimitadoras no formato YOLO.
+- `data.yaml`: arquivo de configuração do dataset, contendo os nomes das classes e os caminhos utilizados.
+- `SOURCES_AND_LICENSES.md`: documentação das fontes originais, informações de atribuição e detalhes sobre as respectivas licenças.
 
-## 4. Annotation
+## 4. Anotações
 
-All bounding boxes were manually created using MakeSense.
+Todas as caixas delimitadoras foram criadas manualmente utilizando a ferramenta MakeSense.
+As anotações foram exportadas no formato YOLO e organizadas nos subconjuntos de treinamento e validação.
+As anotações originais dos datasets de origem não foram incorporadas a este projeto.
 
-The annotations were exported in YOLO format and organized into training and validation subsets.
+## 5. Fontes do Dataset
 
-The original annotations from the source datasets were not incorporated into this project.
+As imagens foram selecionadas a partir de diferentes datasets e repositórios de dados publicamente disponíveis.
+As informações detalhadas sobre as fontes originais, suas respectivas licenças e os requisitos de atribuição estão disponíveis no arquivo `SOURCES_AND_LICENSES.md`.
 
-## 5. Dataset Sources
+## 6. Aplicações Pretendidas
 
-Images were selected from multiple publicly available datasets and repositories.
+Este dataset destina-se a pesquisas acadêmicas e experimentações nas seguintes áreas:
 
-Detailed information about the original sources, their respective licenses, and attribution requirements is provided in `SOURCES_AND_LICENSES.md`.
+- Visão computacional;
+- Detecção de objetos;
+- Reconhecimento de elementos de acessibilidade;
+- Tecnologias assistivas;
+- Avaliação da acessibilidade em vários ambientes.
 
-## 6. Intended Use
+## 7. Citação
 
-This dataset is intended for academic research and experimentation involving:
+Caso utilize este dataset em trabalhos acadêmicos, recomenda-se citar seu registro no Zenodo:
 
-- Computer vision;
-- Object detection;
-- Deep learning;
-- Accessibility recognition;
-- Assistive technologies;
-- Urban accessibility assessment.
+**DOI:** [10.5281/zenodo.24591261](https://doi.org/10.5281/zenodo.24591261)
 
-## 7. Citation
+## 8. Agradecimentos
 
-If you use this dataset in academic work, please cite the dataset's Zenodo record: 10.5281/zenodo.24591261
-
-
-## 8. Acknowledgements
-
-We acknowledge the original authors and institutions responsible for making the source datasets publicly available.
+Agradecemos aos autores e às instituições responsáveis pela disponibilização pública dos datasets utilizados como fontes de imagens para este projeto.
